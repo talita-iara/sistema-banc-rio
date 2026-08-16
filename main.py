@@ -1,8 +1,11 @@
 import csv
 from datetime import datetime
+import matplotlib.pyplot as plt
 
 saldo = 100
 extrato = []
+historico_saldo = []
+historico_data = []
 ARQUIVO_CSV = "extrato_movimentacao.csv"
 
 def salvar_no_csv(tipo, valor):
@@ -16,7 +19,8 @@ def exibir_banco():
     print("2- Depositar Dinheiro")
     print("3- Sacar Dinheiro")
     print("4- Ver Extrato")
-    print("5- Sair")
+    print("5- Movimentações")
+    print("6- Sair")
 
 def consultar_saldo():
     print(f"\nSeu saldo atual é: R$ {saldo}")
@@ -28,6 +32,8 @@ def depositar_dinheiro():
     if valor > 0:
         saldo += valor
         extrato.append(f"Depósito: R$ {valor:.2f}")
+        historico_saldo.append(saldo)
+        historico_data.append(datetime.now().strftime("%d/%m %H:%M:%S"))
         salvar_no_csv("Depósito", valor)
         print(f"\nDeposito de R$ {valor} realizado com sucesso.")
     else:
@@ -40,6 +46,8 @@ def sacar_dinheiro():
     if valor > 0 and valor <= saldo:
         saldo -= valor
         extrato.append(f"Saque: R$ {valor:.2f}")
+        historico_saldo.append(saldo)
+        historico_data.append(datetime.now().strftime("%d/%m %H:%M:%S"))
         salvar_no_csv("Saque", valor)
         print(f"\nSaque de R$ {valor} realizado com sucesso.")
     else:
@@ -56,6 +64,17 @@ def ver_extrato():
     print(f"\nSaldo atual: R$ {saldo:.2f}")
     pass
 
+def ver_movimentacao():
+    x = historico_data
+    y = historico_saldo
+    plt.plot(x, y, color="blue", linestyle="--", marker="o")
+    plt.title(f"Evolução do Saldo {datetime.now().strftime("%d/%m/%Y %H:%M:%S")}")
+    plt.xlabel("X Axis Label")
+    plt.ylabel("Y Axis Label")
+    plt.show()
+    pass
+
+
 def main():
     while True:
         exibir_banco()
@@ -69,6 +88,8 @@ def main():
         elif opcao == "4":
             ver_extrato()
         elif opcao == "5":
+            ver_movimentacao()
+        elif opcao == "6":
             print("\nSaindo do sistema. Obrigado por utilizar o Caixa Eletrônico.")
             break
         else:
